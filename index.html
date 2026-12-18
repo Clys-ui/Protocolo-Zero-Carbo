@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>SISTEMA: PROTOCOLO ZERO CARBO</title>
+<meta name="claude:search" content="Aplicativo de dieta cetogênica com visual holográfico inspirado no Sistema de Solo Leveling. Registra carboidratos líquidos contra uma cota semanal, água e eletrólitos, com HP, XP, rank, streak e penalidades. Funciona como um RPG de hábitos e guarda tudo no navegador.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14040e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zero Carbo">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#14040e;--p:rgba(60,12,40,.62);--c:#ff5fb0;--r:#ff2a2a;--y:#ffc233;--t:#ffe3f1;--m:#c98bb0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#4a1038 0,var(--bg) 60%) fixed;color:var(--t);font:500 16px/1.45 Rajdhani,"Segoe UI",system-ui,sans-serif;min-height:100vh}
+body.alarm{box-shadow:inset 0 0 0 4px var(--r),inset 0 0 90px rgba(255,42,42,.5)}
+body.shake{animation:shake .6s}
+@keyframes shake{10%,90%{transform:translate(-4px,2px)}20%,80%{transform:translate(6px,-3px)}30%,50%,70%{transform:translate(-9px,4px)}40%,60%{transform:translate(9px,-4px)}}
+@keyframes pulse{50%{box-shadow:0 0 28px var(--r),inset 0 0 18px rgba(255,42,42,.4)}}
+@media(prefers-reduced-motion:reduce){body.shake{animation:none}*{animation-duration:.01s!important}}
+main{max-width:860px;margin:0 auto;padding:14px 14px 90px}
+h1{font-size:clamp(20px,5vw,30px);letter-spacing:.06em;margin:6px 0 2px;color:var(--c);text-shadow:0 0 14px var(--c)}
+h2{margin:0 0 8px;font-size:19px;color:var(--c)}
+.sub{color:var(--m);margin:0 0 12px;font-size:14px}
+nav{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;padding-bottom:4px}
+nav button{flex:1;white-space:nowrap;background:var(--p);color:var(--m);border:1px solid #6b2352;padding:9px 12px;font:700 15px Rajdhani,sans-serif;cursor:pointer}
+nav button.on{color:var(--bg);background:var(--c);border-color:var(--c);box-shadow:0 0 14px var(--c)}
+.panel{background:var(--p);border:1px solid var(--c);box-shadow:0 0 16px rgba(255,95,176,.22),inset 0 0 22px rgba(255,95,176,.07);padding:14px;margin-bottom:14px;backdrop-filter:blur(4px)}
+.panel.red{border-color:var(--r);box-shadow:0 0 18px rgba(255,42,42,.4);animation:pulse 1.4s infinite}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grow{flex:1 1 140px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:10px}
+.stat{border:1px solid #6b2352;padding:8px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--c)}
+.stat span{color:var(--m);font-size:13px}
+.rank b{font-size:40px;text-shadow:0 0 12px var(--c)}
+.bar{height:16px;background:#2a0a1e;border:1px solid #6b2352;margin:4px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#a3246a,var(--c));transition:width .5s}
+.bar.hp i{background:linear-gradient(90deg,#8a0f0f,var(--r))}
+.bar.warn i{background:linear-gradient(90deg,#9a6a00,var(--y))}
+.bar.bad i{background:linear-gradient(90deg,#8a0f0f,var(--r))}
+.lbl{display:flex;justify-content:space-between;font-size:14px;color:var(--m)}
+button.b,.b{background:transparent;color:var(--c);border:1px solid var(--c);padding:9px 14px;font:700 15px Rajdhani,sans-serif;cursor:pointer}
+button.b:hover{background:rgba(255,95,176,.15)}
+button.b.on{background:var(--c);color:var(--bg)}
+button.b.rd{color:var(--r);border-color:var(--r)}button.b.rd.on{background:var(--r);color:#fff}button.b small{font-weight:500}
+input,select,textarea{width:100%;background:#220818;color:var(--t);border:1px solid #6b2352;padding:9px;font:500 16px Rajdhani,sans-serif}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--c);outline-offset:1px}
+label{display:block;font-size:14px;color:var(--m);margin-bottom:3px}
+.note{border-left:3px solid var(--y);padding:6px 10px;color:var(--y);font-size:14px;background:rgba(255,194,51,.07);margin:8px 0}
+.meal{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #4a1a38}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:13px;border:1px solid #6b2352;color:var(--m);cursor:pointer}
+.cal .ok{background:rgba(255,95,176,.25);color:var(--t);border-color:var(--c)}
+.cal .no{background:rgba(255,42,42,.3);color:var(--t);border-color:var(--r)}
+.cal .sel{outline:2px solid #fff}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{padding:4px 10px;border:1px solid var(--c);font-size:14px}
+.tag.mod{border-color:var(--y);color:var(--y)}
+.tag.no{border-color:var(--r);color:var(--r)}
+.card ol{padding-left:20px;margin:6px 0}
+#ov{position:fixed;inset:0;background:rgba(20,2,12,.82);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+#ov.show{display:flex}
+#box{max-width:460px;width:100%;padding:20px;background:#1c0614;border:2px solid var(--c);box-shadow:0 0 30px var(--c)}
+#box.y{border-color:var(--y);box-shadow:0 0 30px var(--y)}
+#box.r{border-color:var(--r);box-shadow:0 0 34px var(--r);animation:pulse 1s infinite}
+#box h3{margin:0 0 8px;letter-spacing:.05em;color:var(--c)}
+#box.y h3{color:var(--y)}#box.r h3{color:var(--r)}
+#lock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#1a0505;border-top:2px solid var(--r);padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));display:none;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;animation:pulse 1.4s infinite}
+#lock.show{display:flex}
+</style>
+</head>
+<body>
+<main>
+<h1>SISTEMA: PROTOCOLO ZERO CARBO</h1>
+<p class="sub">[SISTEMA] Interface do Caçador ativa.</p>
+<nav id="nav"></nav>
+<section id="view"></section>
+</main>
+<div id="lock"><div><b style="color:var(--r)">[CASTIGO OBRIGATÓRIO]</b><div id="lockt"></div></div><button class="b rd" data-a="doneq">Já fiz o castigo</button></div>
+<div id="ov"><div id="box"><h3 id="bt"></h3><p id="bp"></p><button class="b" id="bx">Entendido</button></div></div>
+<script>
+var K='zc_v1',$=function(s){return document.querySelector(s)};
+var iso=function(d){return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+var today=function(){return iso(new Date())};
+var monday=function(){var d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d)};
+var DEF={name:'Caçador',limit:30,water:3000,tone:'brutal',dmg:25,quest:'Penalidade: 30 agachamentos e 20 minutos de caminhada extra.',hp:100,xp:0,streak:0,weekStart:monday(),days:{},qon:false};
+var S=Object.assign({},DEF);
+try{Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+if(monday()>S.weekStart)S.weekStart=monday();
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function day(d){d=d||today();if(!S.days[d])S.days[d]={meals:[],water:0,elec:false,closed:false,over:false,wxp:false};return S.days[d]}
+function used(){var u=0;for(var k in S.days)if(k>=S.weekStart)S.days[k].meals.forEach(function(m){u+=m.net});return Math.round(u*10)/10}
+function clean(){var c=0;for(var k in S.days)if(S.days[k].closed&&!S.days[k].over)c++;return c}
+var RK=[['E',0],['D',3],['C',7],['B',14],['A',30],['S',60]];
+function rank(){var c=clean(),r='E';RK.forEach(function(x){if(c>=x[1])r=x[0]});return r}
+var lvl=function(){return Math.floor(S.xp/100)+1};
+function addxp(n){S.xp+=n}
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var pick=function(a){return a[Math.floor(Math.random()*a.length)]};
+
+var M={
+brutal:{w:['ZERO CARBO! Era isso que eu queria ver. Hoje você fez o açúcar se ajoelhar. Continua!','Isso, monstro! Enquanto os fracos devoram porcaria, você vira aço. Mais um tijolo na sua muralha.','Nem um grama! Pouca gente tem essa força de vontade. Hoje você é lenda. Amanhã, repete.','O açúcar te chamou e você cuspiu na cara dele. É assim que se faz um caçador!','Disciplina de ferro! Seu corpo queima gordura e sua mente comanda. Sensacional!','Rank S não se ganha chorando, se ganha assim: recusando a porcaria. Orgulho DISSO.','Você está esmagando a própria fraqueza dia após dia. Aplausos de pé. Agora não estrague tudo.','Esse é o nível que eu esperava de você. Zero carbo, zero desculpa. Imparável!'],
+l:['VOCÊ ESTOUROU A COTA! Que vergonha! Uma semana de esforço jogada no lixo por falta de controle!','Fraco! Mole! Um pedaço de comida mandou mais em você do que você mesmo. Patético!','Eu avisei e você ignorou. Agora sua vida sangra. Pague o castigo e engula o choro!','Isso é o melhor que você consegue? Um caçador de verdade não treme na frente de um prato. Você tremeu.','Sem vontade, sem poder, sem rank. Você se rendeu ao açúcar como um covarde. Levanta e faz o castigo!','Que decepção enorme. Todo mundo que desistiu fez igualzinho a você. Quer ser igual a eles?','Perdeu o controle e ainda quer desculpa? Não quero ouvir. Quero ver o castigo feito, AGORA!','Olha o que você fez: vida lá embaixo, cota destruída, orgulho no chão. Acorda, caçador de araque!']},
+cold:{w:['Execução impecável: 0g de carbo. Erro zero. Mantenha esse nível e o rank S é questão de tempo.','Análise concluída: você é eficiente. Insulina baixa, gordura queimando. Resultado excelente.','Nenhuma falha detectada. Este é o comportamento de um caçador de alto nível. Registro marcado como exemplar.','Decisão correta, sem hesitar. Isso é controle total. A chance de chegar ao rank S acabou de subir.','Recompensa liberada. Você venceu o impulso com lógica. É assim que se constrói um corpo de elite.','Dia limpo registrado. Cada dia assim é um investimento que rende juros. Continue acumulando.','Desempenho máximo. Sem emoção, sem desculpa, só resultado. Aprovado com louvor.','Os dados confirmam: você é consistente. Consistência vence talento. Siga o plano.'],
+l:['FALHA CRÍTICA. Você passou do limite da semana. Erro de execução grave e totalmente evitável.','Análise do erro: falta de planejamento e de controle na hora decisiva. Inaceitável para o seu rank.','Cetose prejudicada, vida reduzida, sequência em risco. Tudo por uma decisão ruim. Corrija agora.','Você sabia o limite e passou dele mesmo assim. Isso não foi acidente, foi escolha. Assuma e cumpra o castigo.','Desempenho abaixo do mínimo. Recomendo menos desculpas e mais preparo antes da próxima refeição.','Penalidade aplicada, sem exceções. O Sistema não negocia: execute o castigo imediatamente.','Margem de erro zerada. Um deslize desses custa caro. Aprenda a lição ou repita o erro.','Resultado: reprovado. O plano funciona, mas só para quem o segue. Você não seguiu.']},
+ally:{w:['SIIIM! Zero carbo hoje! Estou MUITO orgulhoso de você. Você é incrível, de verdade!','Olha só quem está arrasando! Cada escolha dessas faz você mais forte. Você vai longe, caçador!','Que dia perfeito! Você resistiu e venceu. Eu sempre soube que você conseguia!','Você é um exemplo de força! Até meu coração acelera de ver sua disciplina. Parabéns, campeão!','Isso é vitória pura! Seu eu do futuro vai agradecer por hoje. Estou aqui torcendo por você!','Dia sem carbo, mente forte, corpo agradecido. Você merece comemorar (sem açúcar, claro)!','Impressionante! Dia após dia você prova que é capaz. Nada vai te parar!','Parabéns, parabéns, parabéns! Você está construindo a melhor versão de você. Orgulho total!'],
+l:['Ei, olha para mim: você passou do limite e sabe que podia ter sido diferente. Mas eu não vou deixar você desistir.','Doeu, né? Perdeu vida e a cota acabou. Mas é aqui que o caçador de verdade se levanta. Faz o castigo e volta!','Fui firme porque acredito em você. Passou do limite, sim. Agora cumpre o castigo sem reclamar e recomeça melhor.','Não gostei nada disso, e acho que você também não. Use essa raiva a seu favor e faça o castigo agora.','Você é mais forte do que isso, eu sei porque já vi. Hoje foi fraqueza, amanhã tem que ser força.','Um erro não define você, mas ignorar o erro define. Encare o castigo e aprenda a lição.','Eu te ajudo, mas você tem que fazer a sua parte: castigo, água, sal e foco na próxima refeição.','Chega de tropeçar na mesma pedra. Você consegue mais, eu sei. Faça o castigo e prove!']}};
+var TL={brutal:'Brutal / Ofensivo',cold:'Estratégico / Frio',ally:'Aliado'};
+
+var tab='today',selDay=today();
+var fmode='zero',fest='',fname='';
+var TAG=' <span class="tag mod" style="padding:1px 6px;font-size:12px">[ESTIMADO]</span>';
+function E(){S.est=Object.assign({t:3,p:10,m:20,x:35},S.est||{});return S.est}
+function formMode(){var e=E(),ms=[['zero','1. Zero Carbo (limpo)'],['est','2. Tem carbo (estimado)'],['exact','3. Rótulo (valor exato)']];
+var h='<div class="row" style="margin-top:8px">'+ms.map(function(m){return '<button class="b'+(fmode==m[0]?' on':'')+'" data-m="'+m[0]+'">'+m[1]+'</button>'}).join('')+'</div>';
+if(fmode=='zero')h+='<div class="sub" style="margin-top:8px">Registra com 0g de carbo. Use só quando o alimento for limpo de verdade.</div>';
+else if(fmode=='est'){var B=[['t','Traço / Beliscada','~'+e.t+'g'],['p','Porção Pequena','~'+e.p+'g'],['m','Porção Média','~'+e.m+'g'],['x','Exagero / Violação',e.x+'g+']];
+h+='<div class="sub" style="margin:8px 0">Não sabe o valor? Escolha o tamanho e toque em Registrar. Você ajusta os valores nos Ajustes.</div><div class="row">'+B.map(function(b){var on=fest==b[0],x=b[0]=='x';return '<button class="b'+(x?' rd':'')+(on?' on':'')+'" data-e="'+b[0]+'">'+b[1]+'<br><small>'+b[2]+(x?' (estoura a cota)':'')+'</small></button>'}).join('')+'</div>'}
+else h+='<div class="row" style="margin-top:8px"><div class="grow"><label>Carboidratos totais (g)</label><input id="ftot" type="number" min="0" step="0.1" inputmode="decimal"></div><div class="grow"><label>Açúcar (g), se souber</label><input id="fsug" type="number" min="0" step="0.1" inputmode="decimal"></div></div><div class="note">Carboidrato vira açúcar no sangue: depois de digerido, todo carbo vira glicose. O açúcar do rótulo já está dentro do carbo total, então ele não soma de novo na cota. É só um detalhe: quanto mais açúcar, mais rápido sobe a glicemia.</div>';
+return h}
+var TABS=[['today','Hoje'],['tut','Como usar'],['log','Histórico'],['food','Alimentos'],['guide','Arquivo Cetogênico'],['set','Configurações']];
+function nav(){$('#nav').innerHTML=TABS.map(function(t){return '<button data-t="'+t[0]+'" class="'+(tab==t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')}
+
+function modal(kind,title,text){var b=$('#box');b.className=kind;$('#bt').textContent=title;$('#bp').textContent=text;$('#ov').classList.add('show');$('#bx').focus()}
+function alarm(){document.body.classList.add('shake','alarm');setTimeout(function(){document.body.classList.remove('shake')},650);setTimeout(function(){document.body.classList.remove('alarm')},4000)}
+function lock(){var l=$('#lock');if(S.qon){$('#lockt').textContent=S.quest;l.classList.add('show')}else l.classList.remove('show')}
+
+function bar(pct,cls,l1,l2){pct=Math.max(0,Math.min(100,pct));return '<div class="lbl"><span>'+l1+'</span><span>'+l2+'</span></div><div class="bar '+(cls||'')+'"><i style="width:'+pct+'%"></i></div>'}
+
+function pend(){var o='';Object.keys(S.days).sort().forEach(function(k){var x=S.days[k];if(k<today()&&!x.closed&&(x.meals.length||x.water))o+='<div class="note" style="border-color:var(--r);color:var(--r)">Você não encerrou o dia '+k.split('-').reverse().join('/')+'. <button class="b" data-a="closeold" data-k="'+k+'">Encerrar esse dia</button></div>'});return o}
+function vToday(){
+var d=day(),u=used(),rest=Math.max(0,Math.round((S.limit-u)*10)/10),xpIn=S.xp%100,cls=u>S.limit?'bad':(u>S.limit*.7?'warn':'');
+var h=pend()+'<div class="note" style="margin-top:0">Primeira vez aqui? Toque na aba <b>Como usar</b> (leva 1 minuto).</div><div class="panel'+(u>S.limit?' red':'')+'"><h2>Painel do Caçador</h2><div class="stats"><div class="stat rank"><b>'+rank()+'</b><span>Rank</span></div><div class="stat"><b>'+lvl()+'</b><span>Nível</span></div><div class="stat"><b>'+S.streak+'</b><span>Dias seguidos</span></div><div class="stat"><b style="font-size:20px">'+esc(S.name)+'</b><span>Nome</span></div></div>'
++bar(xpIn,'','XP','Nível '+lvl()+': '+xpIn+'/100')+bar(S.hp,'hp','Vida (HP)',S.hp+'/100')+'</div>';
+h+='<div class="panel'+(u>S.limit?' red':'')+'"><h2>Sua cota de carbo da semana</h2>'+bar(u/S.limit*100,cls,u+'g usados',S.limit+'g é o limite')+'<div>Você ainda pode comer <b>'+rest+'g</b> de carbo nesta semana. A semana começou em '+S.weekStart.split('-').reverse().join('/')+'.</div><div class="note">Digite o carbo total do alimento, do jeito que vem no rótulo. Na dúvida, chute para cima.</div><button class="b" data-a="resetw">Começar semana nova</button> <span class="sub">A cota zera sozinha toda segunda. Use o botão só se quiser zerar antes.</span></div>';
+h+='<div class="panel"><h2>Água e sal (dão XP e evitam dor de cabeça)</h2>'+bar(d.water/S.water*100,'','Água',d.water+' / '+S.water+' ml')+'<div class="row"><button class="b" data-a="water">+500 ml Água</button><button class="b" data-a="unwater">-500 ml (errei)</button><button class="b'+(d.elec?' on':'')+'" data-a="elec">Sal / Eletrólitos: '+(d.elec?'OK':'ainda não')+'</button></div></div>';
+h+='<div class="panel"><h2>O que você comeu?</h2><div class="row"><div class="grow" style="flex-basis:200px"><label>Alimento</label><input id="fn" placeholder="Ex: omelete com espinafre" value="'+esc(fname)+'"></div></div>'+formMode()+'<div class="row" style="margin-top:8px"><button class="b" data-a="add">Registrar</button><button class="b" data-a="clr">Limpar campos</button></div></div>';
+h+='<div class="panel"><h2>Hoje, '+today().split('-').reverse().slice(0,2).join('/')+' ('+d.meals.length+' itens)</h2>'+(d.meals.map(function(m,i){return '<div class="meal"><span>'+esc(m.n)+(m.est?TAG:'')+'</span><span><b>'+m.net+'g</b>'+(m.s?' <small class="sub">('+m.s+'g açúcar)</small>':'')+' <button class="b rd" data-a="del" data-today="1" data-i="'+i+'">Apagar</button></span></div>'}).join('')||'<div class="sub">Nada registrado. Zero carbo até agora.</div>')+'<div class="sub" style="margin-top:10px">Terminou de comer por hoje? Encerre o dia para ganhar dia seguido e XP.</div><div style="margin-top:6px"><button class="b" data-a="close"'+(d.closed?' disabled':'')+'>'+(d.closed?'Dia encerrado':'Encerrar dia')+'</button>'+(d.closed?' <button class="b" data-a="reopen">Reabrir dia (errei)</button>':'')+(d.meals.length?' <button class="b rd" data-a="clrday">Apagar todas de hoje</button>':'')+'</div></div>';
+return h}
+
+function vLog(){
+var cells='',n=35,now=new Date(),first=new Date(now);first.setDate(now.getDate()-n+1);
+var pad=(first.getDay()+6)%7;for(var i=0;i<pad;i++)cells+='<span></span>';
+for(var i=0;i<n;i++){var dt=new Date(first);dt.setDate(first.getDate()+i);var k=iso(dt),x=S.days[k],c='';if(x&&x.closed)c=x.over?'no':'ok';cells+='<div data-d="'+k+'" class="'+c+(k==selDay?' sel':'')+'">'+dt.getDate()+'</div>'}
+var d=S.days[selDay]||{meals:[]},t=0,f=0,nt=0;d.meals.forEach(function(m){t+=m.t;f+=m.f;nt+=m.net});
+return '<div class="panel"><h2>Calendário (35 dias)</h2><div class="sub">Rosa: dia dentro do limite. Vermelho: passou do limite. Toque num dia para ver o que você comeu.</div><div class="cal">'+cells+'</div></div><div class="panel"><h2>'+selDay.split('-').reverse().join('/')+'</h2><div class="sub"><b style="color:var(--c)">Carboidratos: '+Math.round(nt*10)/10+'g</b>'+(d.water?' | Água: '+d.water+' ml':'')+'</div>'+(d.meals.map(function(m,i){return '<div class="meal"><span>'+esc(m.n)+(m.est?TAG:'')+'<br><small class="sub">'+m.net+'g de carbo'+(m.s?' ('+m.s+'g de açúcar)':'')+'</small></span><button class="b rd" data-a="del" data-i="'+i+'">Excluir</button></div>'}).join('')||'<div class="sub">Nenhuma refeição neste dia.</div>')+'</div>'}
+
+var OK=['alface','rúcula','espinafre','couve','brócolis','couve-flor','abobrinha','pepino','chuchu','pimentão verde','aspargos','vagem','repolho','salsão/aipo','cogumelos','berinjela','tomate (com moderação)'];
+var FR=['abacate','coco','morango','amora','framboesa','mirtilo','limão','maracujá'];
+var NO=['batata','mandioca/macaxeira','inhame','cenoura em excesso','beterraba','banana','manga','uva','maçã','laranja','sucos'];
+function tags(a,c,q){return a.filter(function(x){return x.indexOf(q)>-1}).map(function(x){return '<span class="tag '+c+'">'+x+'</span>'}).join('')||'<span class="sub">Nada encontrado.</span>'}
+function vFood(q){q=(q||'').toLowerCase();return '<div class="panel"><input id="fq" placeholder="Buscar alimento..." value="'+esc(q)+'"></div><div id="fl">'+foodList(q)+'</div>'}
+function foodList(q){return '<div class="panel"><h2>Pode comer: vegetais que crescem acima da terra</h2><div class="tags">'+tags(OK,'',q)+'</div></div><div class="panel"><h2>Pode, mas pouco: frutas com pouco açúcar</h2><div class="tags">'+tags(FR,'mod',q)+'</div></div><div class="panel red"><h2>[AVISO] Não coma: cresce embaixo da terra ou tem muito açúcar</h2><div class="tags">'+tags(NO,'no',q)+'</div></div>'}
+
+function vGuide(){var C=[['Registro 1: O que é a dieta cetogênica','<p>É comer quase sem carboidrato (pão, arroz, massa, açúcar), com bastante gordura boa e uma quantidade média de proteína. Sem açúcar para usar de energia, o corpo passa a queimar gordura.</p>'],
+['Registro 2: Como o corpo faz energia da gordura','<ol><li>Você come pouco carboidrato, então a insulina cai. Insulina é o hormônio que guarda açúcar e gordura.</li><li>O corpo tem um estoque de açúcar chamado glicogênio. Sem carboidrato novo, esse estoque acaba, em geral em 1 a 3 dias.</li><li>Com a insulina baixa, o corpo começa a quebrar a gordura guardada.</li><li>O fígado transforma essa gordura em corpos cetônicos (acetoacetato e beta-hidroxibutirato). Eles viram a nova energia do cérebro e dos músculos. Esse estado se chama cetose.</li></ol>'],
+['Registro 3: Benefícios','<p>Muita gente relata menos fome, mais energia durante o dia, açúcar no sangue mais estável e perda de peso. O resultado muda de pessoa para pessoa.</p>'],
+['Registro 4: Como fazer na prática','<ol><li>Coma vegetais que crescem acima da terra e evite açúcar, pães, massas e frutas doces.</li><li>Inclua gordura boa (azeite, abacate, ovos) e proteína (carne, peixe, ovos).</li><li>Beba bastante água, perto da sua meta do dia.</li><li>Ponha sal na comida e cuide dos minerais (sódio, potássio e magnésio). No começo o corpo perde muita água e mineral, o que dá dor de cabeça e cansaço.</li><li>Leia o rótulo e anote o carboidrato total. Na dúvida, chute para cima.</li></ol><div class="note">Informação geral. Se você tem diabetes, toma remédio ou tem alguma doença, converse com seu médico antes de mudar a dieta.</div>']];
+return C.map(function(c){return '<div class="panel card"><h2>'+c[0]+'</h2>'+c[1]+'</div>'}).join('')}
+
+function vTut(){var C=[['1. Qual é o jogo?','<p>Você tem uma cota de carboidratos para a <b>semana inteira</b> (padrão: 30g). É pouco de propósito. Quanto menos você usar, melhor. Passou do limite? O Sistema te castiga.</p>'],
+['2. Como registrar o que você comeu','<p>Escolha um dos 3 modos antes de registrar:</p><ol><li><b>Zero Carbo (limpo):</b> registra 0g.</li><li><b>Tem carbo (estimado):</b> não sabe os gramas? Escolha o tamanho: beliscada (~3g), pequena (~10g), média (~20g) ou exagero (35g+, que estoura a cota). Esses itens ficam marcados com [ESTIMADO] no Histórico. Você muda os valores nos Ajustes.</li><li><b>Rótulo (valor exato):</b> digite os carboidratos totais do rótulo e, se souber, o açúcar.</li></ol><p>Na dúvida, escolha o tamanho maior.</p>'],['3. Por que o açúcar importa?','<p>Todo carboidrato que você come vira <b>glicose</b> (açúcar no sangue) depois de digerido. Por isso a cota é de carbo e não só de doce: pão, arroz e feijão também viram açúcar no sangue.</p><p>O campo <b>Açúcar</b> do rótulo é uma parte do carboidrato total, então ele <b>não soma de novo</b> na sua cota. Serve para você ver quanto do carbo já é açúcar pronto, que sobe a glicemia mais rápido.</p>'],
+['4. Como é o seu dia','<ol><li>Comeu algo? Vá em <b>Hoje</b> e registre.</li><li>Beba água e toque em +500 ml. Tome seu sal também.</li><li>Quando terminar de comer no dia, toque em <b>Encerrar dia</b>.</li><li>Na meia-noite o app começa um dia novo sozinho. Se você esquecer de encerrar um dia, aparece um aviso vermelho no topo da aba Hoje para encerrar o dia anterior.</li><li>Errou algo? Use <b>Apagar</b> ao lado da comida, <b>-500 ml</b> na água ou <b>Reabrir dia</b>. Apagar a comida que causou o castigo desfaz o castigo e devolve a vida.</li></ol>'],
+['5. O que o Sistema faz','<ol><li><b>0g de carbo:</b> você ganha XP e um elogio.</li><li><b>Carbo, mas dentro do limite:</b> aviso amarelo. Gasta a cota, mas você não perde vida.</li><li><b>Passou do limite da semana:</b> a tela treme, você perde vida e ganha um castigo obrigatório (exercício). Ele fica travado na tela até você marcar que fez.</li></ol>'],
+['6. O que é o reset da semana?','<p>A cota é da <b>semana</b>, não do dia. Toda <b>segunda-feira</b> o contador volta para 0g <b>sozinho</b>, sem você fazer nada.</p><p>O botão <b>Começar semana nova</b> faz a mesma coisa na hora. Serve, por exemplo, se você começou o app na quarta e quer contar do zero a partir de hoje.</p><p>Ele <b>não apaga</b> seu XP, histórico, vida nem dias seguidos. Quem apaga tudo é o botão "Apagar tudo", nos Ajustes.</p>'],
+['7. Rank, nível e vida','<p><b>Rank:</b> sobe com os dias que você encerra dentro do limite. E é o começo, D com 3 dias, C com 7, B com 14, A com 30 e S com 60.</p><p><b>Nível:</b> sobe a cada 100 XP.</p><p><b>Vida (HP):</b> vai de 0 a 100. Cada dia limpo devolve 10.</p>']];
+return C.map(function(c){return '<div class="panel card"><h2>'+c[0]+'</h2>'+c[1]+'</div>'}).join('')}
+
+function vSet(){return '<div class="panel"><h2>Ajustes</h2><div class="row"><div class="grow"><label>Nome do Caçador</label><input data-s="name" value="'+esc(S.name)+'"></div><div class="grow"><label>Limite de carbo da semana (g)</label><input data-s="limit" type="number" min="0" value="'+S.limit+'"></div><div class="grow"><label>Meta diária de água (ml)</label><input data-s="water" type="number" min="500" step="100" value="'+S.water+'"></div><div class="grow"><label>Vida perdida ao passar do limite</label><input data-s="dmg" type="number" min="1" max="100" value="'+S.dmg+'"></div></div><label style="margin-top:10px">Jeito do Sistema falar com você</label><select data-s="tone">'+Object.keys(TL).map(function(k){return '<option value="'+k+'"'+(S.tone==k?' selected':'')+'>'+TL[k]+'</option>'}).join('')+'</select><label style="margin-top:10px">Castigo (o que fazer ao passar do limite)</label><textarea data-s="quest" rows="2">'+esc(S.quest)+'</textarea><label style="margin-top:10px">Valores das estimativas (g de carbo)</label><div class="row">'+[['t','Traço'],['p','Pequena'],['m','Média'],['x','Exagero']].map(function(x){return '<div class="grow"><label>'+x[1]+'</label><input data-se="'+x[0]+'" type="number" min="0" value="'+E()[x[0]]+'"></div>'}).join('')+'</div><div class="sub">O Exagero sempre estoura a cota da semana, mesmo se o valor for menor que o limite.</div></div>'
++'<div class="panel"><h2>Salvar e restaurar seus dados</h2><div class="row"><button class="b" data-a="exp">Gerar backup</button><button class="b" data-a="copy">Copiar backup</button><button class="b" data-a="imp">Restaurar backup</button><input type="file" id="file" accept=".json,application/json" style="width:auto"></div><textarea id="json" rows="6" style="margin-top:8px" placeholder="O backup aparece aqui. Para restaurar, cole o texto salvo e toque em Restaurar backup."></textarea></div>'
++'<div class="panel red"><h2>Apagar tudo</h2><button class="b rd" id="rst" data-a="reset">Apagar tudo (reset total)</button> <span class="sub" id="rsth">Apaga XP, histórico e ajustes. Pede 2 confirmações.</span></div>'}
+
+function view(){var v=$('#view');v.innerHTML=({tut:vTut,today:vToday,log:vLog,food:vFood,guide:vGuide,set:vSet})[tab]();nav();lock();save();if(tab=='today')bindForm()}
+function bindForm(){}
+
+function add(){
+if(S.qon){modal('r','[BLOQUEADO]','Faça o castigo primeiro e marque como concluído. Só depois você registra comida.');return}
+var n=$('#fn').value.trim()||'Alimento',t=0,fb=0,net=0,sg=0,est=false,e=E();
+if(fmode=='est'){if(!fest){modal('y','[ESCOLHA UM TAMANHO]','Toque em um dos 4 botões de estimativa antes de registrar.');return}est=true;t=e[fest];net=t;if(fest=='x'){net=Math.max(t,Math.round((S.limit-used()+1)*10)/10);t=net}}
+else if(fmode=='exact'){t=parseFloat($('#ftot').value)||0;sg=parseFloat($('#fsug').value)||0;if(sg>t){modal('y','[VALOR ERRADO]','O açúcar não pode ser maior que o carboidrato total. Confira os números.');return}net=t}
+net=Math.round(net*10)/10;
+var u0=used(),d=day();d.meals.push({n:n,t:t,f:fb,net:net,s:sg,est:est,k:fmode});fname='';fest='';var u1=used(),T=M[S.tone];
+if(net===0){addxp(10);modal('','[SISTEMA] +10 XP',pick(T.w))}
+else if(u1<=S.limit){modal('y','[ALERTA: CARBO RESIDUAL]','Isso gastou '+net+'g da sua cota. Ainda pode comer '+Math.max(0,Math.round((S.limit-u1)*10)/10)+'g nesta semana. Você não perdeu vida, mas fique de olho.')}
+else{var lost=Math.min(S.hp,S.dmg);S.hp-=lost;d.pen=(d.pen||0)+lost;d.over=true;S.qon=true;alarm();modal('r','[PENALIDADE ATIVADA] -'+S.dmg+' HP',pick(T.l)+' Você já usou '+u1+'g e o limite da semana é '+S.limit+'g.')}
+view()}
+
+function closeDay(k){var d=day(k);if(d.closed)return;if(S.qon){modal('r','[BLOQUEADO]','Faça o castigo primeiro e marque como concluído. Só depois você encerra o dia.');return}
+d.closed=true;d.ps=S.streak;var T=M[S.tone];
+if(!d.over&&used()<=S.limit){d.res='ok';S.streak++;addxp(50);S.hp=Math.min(100,S.hp+10);modal('','[QUEST CONCLUÍDA] +50 XP','Dias seguidos: '+S.streak+'. +10 de vida. '+pick(T.w))}
+else{d.res='fail';S.streak=0;alarm();modal('r','[FALHA DE MISSÃO] Dias seguidos zerados',pick(T.l))}
+view()}
+
+function unover(d){if(d.over&&used()<=S.limit){d.over=false;S.hp=Math.min(100,S.hp+(d.pen||0));d.pen=0;S.qon=false;document.body.classList.remove('alarm')}}
+document.addEventListener('click',function(e){
+var el=e.target.closest('[data-a],[data-t],[data-d],[data-m],[data-e]');if(!el)return;
+if(el.dataset.m){fname=$('#fn').value;fmode=el.dataset.m;fest='';view();return}
+if(el.dataset.e){fname=$('#fn').value;fest=el.dataset.e;view();return}
+if(el.dataset.t){tab=el.dataset.t;view();return}
+if(el.dataset.d){selDay=el.dataset.d;view();return}
+var a=el.dataset.a,d=day();
+if(a=='water'){d.water+=500;if(d.water>=S.water&&!d.wxp){d.wxp=true;addxp(10);modal('','[SISTEMA] Meta de água atingida +10 XP',pick(M[S.tone].w))}view()}
+else if(a=='elec'){if(!d.elec){d.elec=true;addxp(5)}else{d.elec=false;S.xp=Math.max(0,S.xp-5)}view()}
+else if(a=='add')add();
+else if(a=='closeold')closeDay(el.dataset.k);
+else if(a=='close')closeDay();
+else if(a=='doneq'){S.qon=false;addxp(15);modal('','[PENALIDADE CUMPRIDA] +15 XP','Castigo cumprido. Pode voltar ao jogo.');document.body.classList.remove('alarm');view()}
+else if(a=='resetw'){S.weekStart=today();modal('y','[SEMANA REINICIADA]','A cota da semana voltou a 0g. Seu XP, histórico e dias seguidos continuam.');view()}
+else if(a=='del'){d=S.days[el.dataset.today?today():selDay];if(d){d.meals.splice(+el.dataset.i,1);unover(d);view()}}
+else if(a=='clr'){fest='';fname='';view();$('#fn').focus()}
+else if(a=='unwater'){d.water=Math.max(0,d.water-500);if(d.water<S.water&&d.wxp){d.wxp=false;S.xp=Math.max(0,S.xp-10)}view()}
+else if(a=='clrday'){d.meals=[];unover(d);view()}
+else if(a=='reopen'){if(d.closed){S.streak=d.ps||0;if(d.res=='ok')S.xp=Math.max(0,S.xp-50);d.closed=false;d.res='';view()}}
+else if(a=='exp'||a=='copy'){var j=JSON.stringify(S,null,1);$('#json').value=j;if(a=='copy'){$('#json').select();var ok=false;try{ok=document.execCommand('copy')}catch(x){}try{if(navigator.clipboard)navigator.clipboard.writeText(j),ok=true}catch(x){}modal('',ok?'[SISTEMA] Copiado':'[SISTEMA] Selecione e copie',ok?'Backup copiado para a área de transferência.':'O JSON está na caixa de texto: copie-o manualmente.')}}
+else if(a=='imp'){try{var o=JSON.parse($('#json').value);if(typeof o!='object'||!o||!o.days)throw 0;S=Object.assign({},DEF,o);view();modal('','[SISTEMA] Backup importado','Seus dados foram restaurados.')}catch(x){modal('r','[ERRO]','JSON inválido. Cole um backup exportado por este app.')}}
+else if(a=='reset'){var s=+el.dataset.n||0;if(s==0){el.dataset.n=1;el.textContent='Confirmar 1/2: apagar tudo';$('#rsth').textContent='Toque de novo para continuar.'}else if(s==1){el.dataset.n=2;el.textContent='Confirmar 2/2: IRREVERSÍVEL';$('#rsth').textContent='Última chance. Exporte um backup antes.'}else{S=Object.assign({},DEF,{weekStart:monday(),days:{}});document.body.classList.remove('alarm');tab='today';view();modal('y','[RESET TOTAL]','Todos os dados foram apagados.')}}
+});
+document.addEventListener('change',function(e){
+var se=e.target.dataset.se;if(se){E()[se]=Math.max(0,parseFloat(e.target.value)||0);save();return}
+var k=e.target.dataset.s;if(k){var v=e.target.value;if(['limit','water','dmg'].indexOf(k)>-1){v=Math.max(k=='water'?500:0,parseFloat(v)||0)}S[k]=v;save();return}
+if(e.target.id=='file'){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$('#json').value=r.result};r.readAsText(f)}});
+document.addEventListener('input',function(e){if(e.target.id=='fq'){$('#fl').innerHTML=foodList(e.target.value.toLowerCase())}});
+$('#bx').addEventListener('click',function(){$('#ov').classList.remove('show')});
+if(S.qon)document.body.classList.add('alarm');
+var lastD=today();
+function tick(){if(monday()>S.weekStart)S.weekStart=monday();if(today()!==lastD){lastD=today();selDay=today();view()}}
+setInterval(tick,30000);document.addEventListener('visibilitychange',function(){if(!document.hidden)tick()});
+view();
+</script>
+<script>
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+</script>
+</body>
+</html>
